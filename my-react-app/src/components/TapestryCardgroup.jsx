@@ -24,26 +24,6 @@ function TapestryCardGroup({ showCards }) {
       publish: "2024",
       languages: ["English"],
     },
-    {
-      headline: "A Rock-Cut Marvel of India's Ancient Past",
-      location: "Gharapuri Island, India",
-      img: "https://tapestry-storage-a0fkf0afgte8hndt.z01.azurefd.net/elephanta-data/multimedia/elephanta_card.jpg",
-      video: "",
-      overview:
-        "Immerse yourself in the rich history and profound significance of the main cave temple on Elephanta Island.",
-      publish: "2024",
-      languages: ["English", "Hindi"],
-    },
-    {
-      headline: "",
-      location: "",
-      img: "",
-      video: "",
-      overview:
-        "",
-      publish: "",
-      languages: ["", ""],
-    },
   ];
 
   return (

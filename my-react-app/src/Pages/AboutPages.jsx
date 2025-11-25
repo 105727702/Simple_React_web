@@ -1,12 +1,7 @@
-import React from "react";
 import "../styles/AboutPages.css";
 
 const members = [
   { name: "Someone famous", role: "team leader" },
-  { name: "Member 2", role: "developer" },
-  { name: "Member 3", role: "designer" },
-  { name: "Member 4", role: "tester" },
-  { name: "Member 5", role: "analyst" },
 ];
 
 export default function AboutPages() {
@@ -27,7 +22,6 @@ export default function AboutPages() {
         </div>
       ))}
     </div>
-
     
   );
 }

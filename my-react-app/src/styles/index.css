@@ -7,8 +7,8 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    image-rendering: -webkit-optimize-contrast; /* Tăng độ nét cho Chrome */
-    image-rendering: crisp-edges; /* Tăng độ nét cho Firefox */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges; 
 }
 
 .homePageBox {
@@ -353,28 +353,6 @@ body {
   margin-bottom: 36px;
   text-shadow: 0 2px 8px rgba(0,0,0,0.18);
 }
-
-/* .heroArrowBtn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  outline: none;
-  margin-top: 12px;
-  transition: transform 0.2s;
-}
-
-.heroArrowBtn:hover .arrowDown {
-  transform: translateY(12px) scale(1.25) rotate(-8deg);
-  color: #ffe066;
-  text-shadow: 0 4px 24px rgba(0,0,0,0.35);
-} */
-
-/* .arrowDown {
-  font-size: 3.5rem;
-  color: #fff;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
-  transition: transform 0.2s;
-} */
 
 .fade-in {
   opacity: 0;

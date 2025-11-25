@@ -11,12 +11,12 @@ function NavBar() {
         type="radio"
         name="plan"
         id="glass-silver"
-        checked={location.pathname === "/"}
+        checked={location.pathname === "/home"}
         readOnly
       />
       <label
         htmlFor="glass-silver"
-        onClick={() => navigate("/")}
+        onClick={() => navigate("/home")}
         style={{ cursor: "pointer" }}
       >
         Home

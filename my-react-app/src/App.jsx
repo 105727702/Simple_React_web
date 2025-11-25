@@ -5,6 +5,9 @@ import NavBar from './components/MainNav.jsx';
 import TapestryCardGroup from './components/TapestryCardgroup.jsx';
 import AboutPage from './Pages/AboutPages.jsx';
 import LibraryPage from './Pages/LibraryPages.jsx';
+import LoginPages from './Pages/LoginPage/LoginPages.jsx';
+import SignUpPages from './Pages/LoginPage/SignUpPages.jsx';
+import ForgotPasswordPages from './Pages/LoginPage/ForgotPasswordPages.jsx';
 
 
 const HeroSection = ({ onArrowClick, fadeClass }) => (
@@ -45,12 +48,17 @@ function App() {
 
   return (
     <div className="main-bg" style={{ minHeight: "100vh" }}>
-      <div className={`fade-in${showNav ? " show" : ""}`}>
-        <NavBar />
-      </div>
+      {!['/', '/signup', '/forgot-password'].includes(location.pathname) && (
+        <div className={`fade-in${showNav ? " show" : ""}`}>
+          <NavBar />
+        </div>
+      )}
       <Routes>
+        <Route path="/" element={<LoginPages />} />
+        <Route path="/signup" element={<SignUpPages />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPages />} />
         <Route
-          path="/"
+          path="/home"
           element={
             <div className="page-fade">
               <HeroSection onArrowClick={() => setShowCards(true)} fadeClass={showHero} />
