@@ -135,6 +135,42 @@ body {
   }
 }
 
+/* Loading and error states */
+.loading-message,
+.error-message,
+.no-images-message {
+  text-align: center;
+  padding: 3rem;
+  color: white;
+  font-size: 1.2rem;
+  width: 100%;
+}
+
+.error-message {
+  color: #ff6b6b;
+}
+
+.retry-button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 1rem;
+  transition: background 0.3s ease;
+}
+
+.retry-button:hover {
+  background: #45a049;
+}
+
+.no-images-message {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 0.5rem;
+  border: 1px dashed #888;
+}
 
 
 

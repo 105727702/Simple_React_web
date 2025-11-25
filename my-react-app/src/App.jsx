@@ -8,6 +8,7 @@ import LibraryPage from './Pages/LibraryPages.jsx';
 import LoginPages from './Pages/LoginPage/LoginPages.jsx';
 import SignUpPages from './Pages/LoginPage/SignUpPages.jsx';
 import ForgotPasswordPages from './Pages/LoginPage/ForgotPasswordPages.jsx';
+import UploadPage from './Pages/UploadPage.jsx';
 
 
 const HeroSection = ({ onArrowClick, fadeClass }) => (
@@ -68,6 +69,7 @@ function App() {
         />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/library" element={<LibraryPage />} />
+        <Route path="/upload" element={<UploadPage />} />
       </Routes>
       {/* <Footer /> */}
     </div>

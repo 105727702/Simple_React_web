@@ -68,7 +68,7 @@ body {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: calc(100% / 3);
+  width: calc(100% / 4);
   border-radius: 1rem;
   z-index: 1;
   transition:
@@ -104,29 +104,46 @@ body {
     0 0 10px rgba(200, 240, 255, 0.4) inset;
 }
 
-/* Hover Home */
-.glass-radio-group label[for="glass-silver"]:hover ~ .glass-glider {
+/* Upload */
+#glass-upload:checked ~ .glass-glider {
+  transform: translateX(300%);
+  background: linear-gradient(135deg, #ff69b455, #ff1493);
+  box-shadow:
+    0 0 18px rgba(255, 105, 180, 0.5),
+    0 0 10px rgba(255, 182, 193, 0.4) inset;
+}
+
+/* Hover Effects - chỉ hiển thị khi hover đúng label */
+.glass-radio-group:has(label[for="glass-silver"]:hover) .glass-glider {
   transform: translateX(0%);
   background: linear-gradient(135deg, #c0c0c055, #e0e0e0);
   box-shadow:
     0 0 18px rgba(192, 192, 192, 0.5),
     0 0 10px rgba(255, 255, 255, 0.4) inset;
 }
-/* Hover Map */
-.glass-radio-group label[for="glass-gold"]:hover ~ .glass-glider {
+
+.glass-radio-group:has(label[for="glass-gold"]:hover) .glass-glider {
   transform: translateX(100%);
   background: linear-gradient(135deg, #ffd70055, #ffcc00);
   box-shadow:
     0 0 18px rgba(255, 215, 0, 0.5),
     0 0 10px rgba(255, 235, 150, 0.4) inset;
 }
-/* Hover Library */
-.glass-radio-group label[for="glass-platinum"]:hover ~ .glass-glider {
+
+.glass-radio-group:has(label[for="glass-platinum"]:hover) .glass-glider {
   transform: translateX(200%);
   background: linear-gradient(135deg, #d0e7ff55, #a0d8ff);
   box-shadow:
     0 0 18px rgba(160, 216, 255, 0.5),
     0 0 10px rgba(200, 240, 255, 0.4) inset;
+}
+
+.glass-radio-group:has(label[for="glass-upload"]:hover) .glass-glider {
+  transform: translateX(300%);
+  background: linear-gradient(135deg, #ff69b455, #ff1493);
+  box-shadow:
+    0 0 18px rgba(255, 105, 180, 0.5),
+    0 0 10px rgba(255, 182, 193, 0.4) inset;
 }
 
 .navBtn {

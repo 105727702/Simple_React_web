@@ -1,87 +1,126 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { imageListService } from "../services/imageListService";
 import "../styles/LibraryPages.css"; 
+
 function LibraryPage() {
+  const [images, setImages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  // Load images from S3 when component mounts
+  useEffect(() => {
+    loadImages();
+    
+    // Listen for upload events
+    const handleImageUploaded = () => {
+      console.log('New image uploaded, reloading library...');
+      loadImages();
+    };
+    
+    window.addEventListener('imageUploaded', handleImageUploaded);
+    
+    return () => {
+      window.removeEventListener('imageUploaded', handleImageUploaded);
+    };
+  }, []);
+
+  const loadImages = async () => {
+    try {
+      setLoading(true);
+      setError('');
+      
+      console.log('Loading images from S3 via API...');
+      
+      // Gọi API để lấy danh sách ảnh từ S3
+      const result = await imageListService.listImages();
+      
+      console.log('Images loaded:', result);
+      
+      if (result.success && result.images) {
+        setImages(result.images);
+      } else {
+        setImages([]);
+      }
+      
+    } catch (err) {
+      console.error('Error loading images:', err);
+      setError('Failed to load images. Please try again later.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric' 
+    });
+  };
+
+  if (loading) {
+    return (
+      <div className="page-fade">
+        <div className="content-wrapper">
+          <div className="loading-message">Loading images...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="page-fade">
+        <div className="content-wrapper">
+          <div className="error-message">{error}</div>
+          <button onClick={loadImages} className="retry-button">Retry</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
 <div className="page-fade">
 <div className="content-wrapper">
-
-  <div className="news-card">
-    <a href="#" className="news-card__card-link"></a>
-    <img src="https://images.pexels.com/photos/127513/pexels-photo-127513.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" alt="" className="news-card__image"></img>
-    <div className="news-card__text-wrapper">
-      <h2 className="news-card__title">Amazing First Title</h2>
-      <div className="news-card__post-date">Jan 29, 2018</div>
-      <div className="news-card__details-wrapper">
-        <p className="news-card__excerpt">Lorem ipsum dolor sit amet consectetur adipisicing elit. Est pariatur nemo tempore repellat? Ullam sed officia iure architecto deserunt distinctio, pariatur&hellip;</p>
-        <a href="#" className="news-card__read-more">Read more <i className="fas fa-long-arrow-alt-right"></i></a>
-      </div>
+  
+  {images.length === 0 ? (
+    <div className="no-images-message">
+      <p>No images found. Upload some images to see them here!</p>
     </div>
-  </div>
-
-  <div class="news-card">
-    <a href="#" class="news-card__card-link"></a>
-    <img src="https://images.pexels.com/photos/631954/pexels-photo-631954.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" alt="" class="news-card__image"></img>
-    <div class="news-card__text-wrapper">
-      <h2 class="news-card__title">Amazing Second Title that is Quite Long</h2>
-      <div class="news-card__post-date">Jan 29, 2018</div>
-      <div class="news-card__details-wrapper">
-        <p class="news-card__excerpt">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ullam obcaecati ex natus nulla rem sequi laborum quod fugit&hellip;</p>
-        <a href="#" class="news-card__read-more">Read more <i class="fas fa-long-arrow-alt-right"></i></a>
+  ) : (
+    images.map((image, index) => (
+      <div className="news-card" key={image.key || index}>
+        <a href={image.url} target="_blank" rel="noopener noreferrer" className="news-card__card-link"></a>
+        <img 
+          src={image.url} 
+          alt={image.title || `Image ${index + 1}`} 
+          className="news-card__image"
+          onError={(e) => {
+            // Prevent infinite loop
+            if (e.target.src !== 'https://placehold.co/400x300/333/fff?text=Image+Not+Found') {
+              e.target.onerror = null;
+              e.target.src = 'https://placehold.co/400x300/333/fff?text=Image+Not+Found';
+            }
+          }}
+        />
+        <div className="news-card__text-wrapper">
+          <h2 className="news-card__title">{image.title || `Image ${index + 1}`}</h2>
+          <div className="news-card__post-date">
+            {image.date || formatDate(image.uploadDate || new Date())}
+          </div>
+          <div className="news-card__details-wrapper">
+            <p className="news-card__excerpt">
+              {image.excerpt || image.description || 'Uploaded image from S3'}
+            </p>
+            <a href={image.url} target="_blank" rel="noopener noreferrer" className="news-card__read-more">
+              View Full Size <i className="fas fa-long-arrow-alt-right"></i>
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <div class="news-card">
-    <a href="#" class="news-card__card-link"></a>
-    <img src="https://images.pexels.com/photos/247599/pexels-photo-247599.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" alt="" class="news-card__image"></img>
-    <div class="news-card__text-wrapper">
-      <h2 class="news-card__title">Amazing Title</h2>
-      <div class="news-card__post-date">Jan 29, 2018</div>
-      <div class="news-card__details-wrapper">
-        <p class="news-card__excerpt">Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis beatae&hellip;</p>
-        <a href="#" class="news-card__read-more">Read more <i class="fas fa-long-arrow-alt-right"></i></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="news-card">
-    <a href="#" class="news-card__card-link"></a>
-    <img src="https://images.pexels.com/photos/248486/pexels-photo-248486.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" alt="" class="news-card__image"></img>
-    <div class="news-card__text-wrapper">
-      <h2 class="news-card__title">Amazing Forth Title that is Quite Long</h2>
-      <div class="news-card__post-date">Jan 29, 2018</div>
-      <div class="news-card__details-wrapper">
-        <p class="news-card__excerpt">Lorem ipsum dolor sit amet!</p>
-        <a href="#" class="news-card__read-more">Read more <i class="fas fa-long-arrow-alt-right"></i></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="news-card">
-    <a href="#" class="news-card__card-link"></a>
-    <img src="https://images.pexels.com/photos/206660/pexels-photo-206660.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" alt="" class="news-card__image"></img>
-    <div class="news-card__text-wrapper">
-      <h2 class="news-card__title">Amazing Fifth Title</h2>
-      <div class="news-card__post-date">Jan 29, 2018</div>
-      <div class="news-card__details-wrapper">
-        <p class="news-card__excerpt">Lorem ipsum dolor sit amet consectetur adipisicing elit. Est pariatur nemo tempore repellat? Ullam sed officia iure architecto deserunt distinctio&hellip;</p>
-        <a href="#" class="news-card__read-more">Read more <i class="fas fa-long-arrow-alt-right"></i></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="news-card">
-    <a href="#" class="news-card__card-link"></a>
-    <img src="https://images.pexels.com/photos/210243/pexels-photo-210243.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" alt="" class="news-card__image"></img>
-    <div class="news-card__text-wrapper">
-      <h2 class="news-card__title">Amazing 6<sup>th</sup> Title</h2>
-      <div class="news-card__post-date">Jan 29, 2018</div>
-      <div class="news-card__details-wrapper">
-        <p class="news-card__excerpt">Lorem ipsum dolor sit amet consectetur adipisicing elit. Est pariatur nemo tempore repellat? Ullam sed officia.</p>
-        <a href="#" class="news-card__read-more">Read more <i class="fas fa-long-arrow-alt-right"></i></a>
-      </div>
-    </div>
-  </div>
+    ))
+  )}
 
 </div>
 </div>

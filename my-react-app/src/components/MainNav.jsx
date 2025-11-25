@@ -52,6 +52,21 @@ function NavBar() {
         Our Projects
       </label>
 
+      <input
+        type="radio"
+        name="plan"
+        id="glass-upload"
+        checked={location.pathname === "/upload"}
+        readOnly
+      />
+      <label
+        htmlFor="glass-upload"
+        onClick={() => navigate("/upload")}
+        style={{ cursor: "pointer" }}
+      >
+        Upload
+      </label>
+
       <div className="glass-glider"></div>
     </div>
   );
